@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UMaine Residence Life Resources</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>UMaine Residence Life Resources</h1>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Helpful PDFs for Living on Campus</h2>
+    <p>
+      This site provides downloadable PDF resources for UMaine students living in residence halls.
+      Browse housing guides, move-in checklists, and campus support information, all in one place.
+    </p>
+  </section>
+
+  <section>
+    <h2>Available PDF Documents</h2>
+    <div id="pdf-list" class="pdf-list">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 UMaine Residence Life (Class Project)
+</footer>
+
+<script>
+  fetch('/api/pdfs')
+    .then(res => res.json())
+    .then(pdfs => {
+      const container = document.getElementById('pdf-list');
+      container.innerHTML = '';
+
+      pdfs.forEach(pdf => {
+        const card = document.createElement('div');
+        card.className = 'pdf-card';
+
+        card.innerHTML = `
+          <h3>${pdf.title}</h3>
+          <p>${pdf.description}</p>
+          <a href="/pdfs/${pdf.filename}" target="_blank">View / Download PDF</a>
+        `;
+
+        container.appendChild(card);
+      });
+    })
+    .catch(err => {
+      document.getElementById('pdf-list').innerHTML =
+        '<p>Unable to load PDF list right now.</p>';
+      console.error(err);
+    });
+</script>
+</body>
+</html>
